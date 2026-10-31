@@ -50,6 +50,9 @@ the song's bitrate: early through sparse passages, late through dense ones, up t
 carry an exact time index. `yt-dlp -f "bestaudio[ext=m4a]/bestaudio" -x --audio-format m4a` copies YouTube's AAC
 stream without re-encoding.
 
+Known-good and drifting example exports, with notes on how to tell a late press from drift, are kept locally in
+`reference/` (gitignored, since exports embed member photos).
+
 ## Phone
 
 At 560px wide or less the page becomes one non-scrolling screen sized for an iPhone in portrait:

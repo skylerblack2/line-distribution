@@ -3,3 +3,4 @@ library/
 *.mp3
 __pycache__/
 .DS_Store
+reference/
