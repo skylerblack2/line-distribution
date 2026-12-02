@@ -31,6 +31,7 @@ IndexedDB and the app works offline through `sw.js`.
 | Seek | Click or drag the waveform, `←` `→` (3s), `Shift+←` `→` (1s) |
 | Zoom the timeline | Mouse wheel over it; `Shift`+wheel pans; double-click the waveform resets |
 | Fix a segment | Drag either edge in its lane. Click it to select and replay; `Delete` removes it |
+| Move a line to another member | Select it, tap the member's name in the chip, then tap who should have it. It merges with any of their lines it touches; undo puts it back |
 | Undo / redo | `Ctrl+Z`, `Ctrl+Shift+Z` or `Ctrl+Y` |
 | Slow down | `1×` button cycles 1× / 0.75× / 0.5× |
 | Switch or add songs | Click the song title. New song is two steps: pick the group, then name the song and choose its audio. A group already in the library reuses its roster and photos |

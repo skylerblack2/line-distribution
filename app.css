@@ -190,6 +190,22 @@ body.playback #holdCircles{opacity:.35; pointer-events:none;}
 }
 #segChip.show{display:flex;}
 #segChip .pillbtn{padding:5px 14px; font-size:14px;}
+#segWho{
+  background:none; border:none; padding:2px 6px; margin:0 -6px 0 -8px; border-radius:8px;
+  font:inherit; font-weight:800; color:inherit; text-decoration:underline dotted; text-underline-offset:3px;
+}
+#segInfo{margin-left:-6px;}
+#segPick{display:none; align-items:center; gap:8px; margin:0 4px 0 -4px;}
+#segChip.picking #segInfo, #segChip.picking #segDelBtn{display:none;}
+#segChip.picking #segPick{display:flex;}
+#segChip.picking{padding-top:5px; padding-bottom:5px;}
+#segChip.picking #segWho{text-decoration:none;}
+.pickface{
+  width:32px; height:32px; flex:none; border-radius:50%; border:2.5px solid var(--ink); padding:0;
+  background-size:cover; background-position:center;
+  display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#fff;
+}
+.pickface:active{transform:scale(.92);}
 
 #countOverlay{position:fixed; inset:0; display:none; align-items:center; justify-content:center; pointer-events:none; z-index:80;}
 #countOverlay.show{display:flex;}

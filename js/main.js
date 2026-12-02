@@ -372,19 +372,50 @@ function updateHistoryBtns() {
   $("redoBtn").disabled = !redoStack.length;
 }
 
+let picking = false;
 function select(seg) {
   if (selected === seg) return;
   selected = seg;
+  picking = false;
   renderSegChip();
   timeline.invalidate();
 }
 function renderSegChip() {
   els.segChip.classList.toggle("show", !!selected);
-  if (!selected) return;
+  if (!selected) { picking = false; return; }
+  els.segChip.classList.toggle("picking", picking);
   const m = memberById(selected.memberId);
-  els.segChip.querySelector("span").textContent =
-    `${m ? m.name : "?"} · ${fmtFine(selected.start)}–${fmtFine(selected.end)} (${(selected.end - selected.start).toFixed(1)}s)`;
+  $("segWho").textContent = (m ? m.name : "?") + " ▾";
+  $("segInfo").textContent =
+    `· ${fmtFine(selected.start)}–${fmtFine(selected.end)} (${(selected.end - selected.start).toFixed(1)}s)`;
+  const pick = $("segPick");
+  pick.textContent = "";
+  if (!picking) return;
+  for (const o of project.members) {
+    if (o.id === selected.memberId) continue;
+    const b = document.createElement("button");
+    b.className = "pickface";
+    b.title = "Move to " + o.name;
+    b.style.borderColor = o.color;
+    styleAvatar(b, o);
+    b.addEventListener("click", () => reassignSelected(o.id));
+    pick.append(b);
+  }
 }
+// Moves the selected line to another member, merging it with any of theirs it overlaps.
+function reassignSelected(toId) {
+  if (!selected || toId === selected.memberId) return;
+  const seg = selected, from = memberName(seg.memberId), to = memberName(toId);
+  const next = addSegment(removeSegment(project.segments, seg), toId, seg.start, seg.end);
+  toast(`Moved ${fmt(seg.start)}–${fmt(seg.end)} from ${from} to ${to}`);
+  logEvent("reassign", { from, to, start: r3(seg.start), end: r3(seg.end) });
+  picking = false;
+  commit(next);
+  selected = next.find(s => s.memberId === toId && s.start <= seg.start && s.end >= seg.end) || null;
+  renderSegChip();
+  timeline.invalidate();
+}
+$("segWho").addEventListener("click", () => { picking = !picking; renderSegChip(); });
 function deleteSelected() {
   if (!selected) return;
   const m = memberById(selected.memberId);
